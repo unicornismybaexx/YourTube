@@ -46,13 +46,13 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     }
 
     fun setFilter(newFilter: Int) {
-        if (!isAdded) return
         filter = newFilter
+        if (!isAdded || view == null) return
         bind()
     }
 
     private fun bind() {
-        if (!isAdded) return
+        if (!isAdded || view == null) return
         collectJob?.cancel()
         refresh.isRefreshing = false
         val main = activity as? MainActivity
