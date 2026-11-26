@@ -1,174 +1,157 @@
-<div align="center">
-  <img src="assets/banners/gh-banner.png" width="auto" height="auto" alt="LibreTube">
+# YourTube
 
-[![GPL-v3](assets/widgets/license-widget.svg)](https://www.gnu.org/licenses/gpl-3.0.en.html)
-</div><div align="center" style="width:100%; display:flex; justify-content:space-between;">
+**A 100% offline, private local video studio and player suite** — a late-2026 YouTube-style Android app
+(`com.yourtube.local`) and a matching standalone Windows desktop application (`YourTube.exe`).
 
-[![Matrix](assets/widgets/mat-widget.svg)](https://matrix.to/#/#LibreTube:matrix.org)
-[![Mastodon](assets/widgets/mast-widget.svg)](https://fosstodon.org/@libretube)
-[![Lemmy](assets/widgets/lemmy-widget.svg)](https://feddit.rocks/c/libretube)
+YourTube is a LibreTube-based project that has been rebuilt around the idea that a video studio should
+never need a network. There is no Piped instance picker, no SponsorBlock, no NewPipeExtractor and no
+external API of any kind: every channel, video, thumbnail, banner, avatar, comment and view count lives
+on your device.
 
-</div>
+---
 
-> **Note** <br>
-> We don't accept feature or bug requests on these platforms. Kindly submit requests only on GitHub.
+## What's inside
 
-</div><div align="center" style="width:100%; display:flex; justify-content:space-between;">
+| | Android | Windows PC |
+|---|---|---|
+| Local channels, videos, thumbnails, banners, avatars | Room (SQLite) + `filesDir/yourtube_media/` | IndexedDB (blobs) |
+| YouTube-style home grid, watch page, channel page, search | ✅ | ✅ |
+| YouTube Sans-style display font + Roboto | bundled TTFs in `res/font` | bundled TTFs in `assets/fonts` |
+| Ambient mode gradients from the active thumbnail | AndroidX Palette | canvas colour extraction |
+| Custom threaded comments with likes | ✅ | ✅ |
+| Custom view / date / like counts | ✅ | ✅ |
+| Backup / transfer | local media library | JSON export + import in Settings |
 
-[<img src="assets/badges/fdrload.png" alt="Get it on F-Droid" width="30%">](https://f-droid.org/en/packages/com.github.libretube/)
-[<img src="assets/badges/izzyload.png" alt="Get it on IzzyOnDroid" width="30%">](https://apt.izzysoft.de/fdroid/index/apk/com.github.libretube)<br/>
-[<img src="assets/badges/ghload.png" alt="Get it on GitHub" width="30%">](https://github.com/libre-tube/LibreTube/releases/latest)
-[<img src="assets/badges/ghload-nightly.png" alt="Get it on GitHub (Nightly)" width="30%">](https://github.com/libre-tube/LibreTube/releases/tag/nightly)
+### Android app
 
-</div>
+- Boots straight into **YourTube Home**, fully offline. The manifest declares **no `INTERNET`
+  permission at all**, so the app physically cannot make a request.
+- **Floating liquid-glass bottom navigation**: a rounded, translucent frosted capsule with Home,
+  Search, a prominent center **+ Create** button, and You.
+- **Swipeable top filter bar**: translucent bar with the YourTube wordmark, search icon and horizontally
+  scrollable chips — `All / Home`, `Subs` (all local channels) and `Recently Added`.
+- **Create sheet**: dark glass bottom sheet with *Create Channel* and *Upload Video*.
+- **Ambient mode**: the dominant colour of the active thumbnail is extracted with AndroidX Palette and
+  cast as a soft radial glow behind the player, the watch metadata, the translucent pills and the glass
+  navigation bar.
+- **Channel editor**: name, `@handle`, custom subscriber count, bio, avatar and banner from the gallery.
+- **Video editor**: pick a local MP4/WebM/… file, assign a channel, custom thumbnail, title,
+  description, view count, upload date and like count (with an interactive like toggle).
+- **Threaded comments**: add, reply, edit or delete comments with commenter name, `@handle`, optional
+  avatar, text, timestamp and like/heart toggle.
+- **Home / Search / You**: Home shuffles the local library on launch and on pull-to-refresh; Search
+  filters titles, descriptions, channel names and handles; You shows Channels, All videos, Watch history
+  and Liked videos.
+- Playback uses Media3/ExoPlayer on the imported file inside internal storage.
 
-> **Note about Nightly builds** <br>
-> Nightly builds include features/fixes before the official release. Therefore, they are generally less stable than normal releases. Use nightly builds at your own risk.
+### Windows PC app (`pc-desktop/`)
 
-<details>
-  <summary>📜️ Credits</summary>
+A separate Electron application that recreates the standard YouTube PC website offline:
 
-<sub>Readme Design and Banners by [XelXen](https://github.com/XelXen)</sub> <br>
-<sub>Readme Screenshots by [ARBoyGo](https://github.com/ARBoyGo)</sub> <br>
-<sub>Readme Emoji is from [openmoji](https://openmoji.org)</sub>
+- Top header with hamburger menu, wordmark, centered pill search bar and a **+ Create** menu
+  (Create Channel / Upload Video).
+- Collapsible left guide: Home, Subscriptions (every local channel with its avatar) and You, plus Settings.
+- Responsive multi-column Home grid with 16:9 **hover-preview thumbnails**, duration pills, channel
+  avatars, titles, channel names, views and upload dates.
+- Full watch page: 16:9 player with **Theater Mode** and **Ambient Mode** glow, channel bar with
+  Subscribe / Edit Channel, pill action buttons (Like counter, Edit Video), expandable description,
+  threaded comments on the left and an **Up Next** column of local recommendations.
+- Channel page with wide banner, avatar, name, `@handle`, subscriber count, Edit Channel modal and a
+  Videos tab, plus offline search results.
+- **Settings → Backup & transfer** exports or imports a JSON backup of channels, video metadata,
+  comments and watch history.
+- The Electron session **blocks every http/https request**; media is played from IndexedDB blobs with
+  native HTML5 video.
 
-  <summary>Icons</summary>
+---
 
-<sub>[Default App Icon](https://github.com/libre-tube/LibreTube/blob/master/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png) by [XelXen](https://github.com/XelXen)</sub> <br>
-<sub>[Boosted Bird](https://github.com/libre-tube/LibreTube/blob/master/app/src/main/res/mipmap-xxxhdpi/ic_bird_round.png) by [Margot Albert-Heuzey](https://margotdesign.ovh)</sub>
+## Typography
 
-</details>
+Both apps ship the same fonts so the typography is identical offline:
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/about.svg"
-      height="30"
-      width="30">
-</sub>
-About
-</h2>
+- **Display / headings / wordmark / video titles / counters:** Poppins SemiBold, Bold and ExtraBold —
+  a clean open-source geometric sans used as the YouTube Sans stand-in (tight negative tracking,
+  bold weights).
+- **Body / metadata / search / chips / comments:** Roboto Regular 400, Medium 500 and Bold 700.
 
-YouTube has an extremely invasive [privacy policy](https://support.google.com/youtube/answer/10364219) which relies on using user data in unethical ways. They store a lot of your personal data - ranging from ideas, music taste, content, political opinions, and much more than you think.
+Android: `app/src/main/res/font/` · Windows: `pc-desktop/assets/fonts/`.
+Poppins is licensed under the SIL Open Font License; Roboto is licensed under Apache 2.0.
 
-LibreTube aims at improving the users' privacy by being independent from Google and bypassing their data collection as much as possible. The app only sends the minimum amount of data necessary to ensure that the app works, e.g. it only loads the YouTube-video you want to play without tracking your behavior when using the app.
+---
 
-If you have questions or need help, please make sure to read the [FAQ](https://libre-tube.github.io/#faq) before asking for help at the community channels. The [Matrix room](https://matrix.to/#/#LibreTube:matrix.org) is considered as the main communication channel, all other forums or social media accounts are maintained by volunteers from the community but not the developer(s).
+## Building
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/phone.svg"
-      height="30"
-      width="30">
-</sub>
-Screenshots
-</h2>
+Nothing in this repository is built inside the coding container — the GitHub Actions workflow does it.
 
-<div style="width:100%; display:flex; justify-content:space-between;">
+### Android APK
 
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_1.jpg" width=19% alt="Home">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_1.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_2.jpg" width=19% alt="Home">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_2.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_3.jpg" width=19% alt="Subscriptions">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_3.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_4.jpg" width=19% alt="Library">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_4.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_9.jpg" width=19% alt="Channel Overview">](fastlane/metadata/android/en-US/images/phoneScreenshots/Screenshot_9.jpg)
+```bash
+./gradlew :app:assembleDebug
+# → app/build/outputs/apk/debug/app-debug.apk
+```
 
-* More screenshots can be found [here](https://github.com/libre-tube/LibreTube/blob/master/SCREEN_SHOT.md)
+Requires JDK 17 and the Android SDK (compileSdk 36). The app id is `com.yourtube.local`.
 
-</div>
+### Windows desktop app
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/feature.svg"
-      height="30"
-      width="30">
-</sub>
-Features
-</h2>
+```bash
+cd pc-desktop
+npm install
+npm run package:win
+# → dist/YourTube-win32-x64/YourTube.exe (+ resources and assets)
+```
 
-- [x] No Ads or Tracking
-- [x] Subscriptions
-- [x] Subscription Groups
-- [x] User Playlists
-- [x] Playlist Bookmarks
-- [x] Watch/Search History
-- [x] Downloads
-- [x] Background playback
-- [x] User Accounts via [Piped](https://github.com/TeamPiped/Piped) (optional)
-- [x] [SponsorBlock](https://sponsor.ajay.app/) - skip sponsored segments in videos
-- [x] [ReturnYouTubeDislike](https://www.returnyoutubedislike.com/) - provides video dislike statistics
-- [x] [DeArrow](https://dearrow.ajay.app/) - provides better titles and thumbnails
+`npm start` runs the app from source during development.
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/community.svg"
-      height="30"
-      width="30">
-</sub>
-Contributing
-</h2>
+### CI
 
-For information on how to contribute, please check the [contribution guide](./CONTRIBUTING.md).
+`.github/workflows/build-apps.yml` runs two parallel jobs on every push to `master` / `main`:
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/donate.svg"
-      height="30"
-      width="30">
-</sub>
-Donate
-</h2>
+1. **android-apk** (ubuntu-latest, JDK 17) — builds only `:app:assembleDebug` and uploads
+   `app/build/outputs/apk/debug/*.apk` as **app-debug**.
+2. **windows-exe** (windows-latest) — installs `pc-desktop/` dependencies, packages the standalone
+   folder with `electron-packager --platform=win32 --arch=x64` and uploads
+   `pc-desktop/dist/YourTube-win32-x64` as **yourtube-pc-windows-exe**.
 
-Donations can be made at:
-* <https://github.com/sponsors/Bnyro>
-* <https://liberapay.com/Bnyro>
-* Monero (XMR): 47jAx7jMFo5iqy9VgDH98qL1bSK4kr6Pxi7HKWcRwsxbVYJdjxJtyrwXeAUa5MutvcQUmWMBfvAKnPAutDHvWEymUgLm5v8
-* Ethereum (ETH): 0x599909f54CdC18B997Be8F032341d1Fb14BF4F39
+---
 
-Contributions in any form are welcome!
+## Where your data lives
 
-<h2 align="left">
-📝 Translations
-</h2>
+**Android** — `filesDir/yourtube_media/` holds imported media:
 
-<a href="https://hosted.weblate.org/projects/libretube/#languages">
-<img src="https://hosted.weblate.org/widgets/libretube/-/287x66-grey.png" alt="Translation status" />
-</a>
+```
+videos/      imported video files
+thumbnails/  custom thumbnails
+avatars/     channel and commenter pictures
+banners/     channel banners
+```
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/ltvnp.svg"
-      height="30"
-      width="30">
-</sub>
-Differences to NewPipe
-</h2>
+Metadata (channels, videos, comments, history) is stored in Room at `databases/yourtube.db`.
 
-LibreTube's main difference to NewPipe is that it has a much stronger focus on user experience. LibreTube uses the modern [Material 3 Expressive](https://m3.material.io) design, supports external APIs such as SponsorBlock, ReturnYouTubeDislike, or DeArrow, and allows you to synchronize your user data across devices, e.g. via Piped. <!-- TODO: replace with LibreTube sync server -->
+**Windows** — everything is in the app's IndexedDB database (`yourtube-pc`) on the local machine.
+Use Settings → Export JSON backup to move channels and metadata between PCs; video files stay on the
+machine they were imported on.
 
-While LibreTube only supports content from YouTube, NewPipe also allows the use of other platforms like SoundCloud, PeerTube, Bandcamp and media.ccc.de.
+---
 
-Both, LibreTube and NewPipe, are great clients for watching YouTube videos. There's no general answer about which one is better, just try them both and see which one fits you best.
+## Project layout
 
-<h2 align="left">
-<sub>
-<img  src="assets/readme/privacy.svg"
-      height="30"
-      width="30">
-</sub>
-Privacy Policy and Disclaimer
-</h2>
-
-
-LibreTube aims to protect the privacy of its users. [Our Privacy Policy](/PRIVACY_POLICY.md) gives detailed information on which data the app stores in order to work, how it is being used, and how the project protects your personal information. It is recommended to read the privacy policy of LibreTube as well as the privacy policy of the instance you have chosen inside the app.
+```
+app/                       Android app (Kotlin, Room, Media3, Material 3)
+  src/main/java/com/yourtube/local/
+    data/                  entities, DAOs, database, repository
+    ui/                    MainActivity, home/search/library/channel/watch screens
+    ui/dialogs/            glass create + channel/video/comment editors
+    ui/widgets/            ambient + 16:9 layout helpers
+  src/main/res/font/       Roboto + Poppins TTFs
+pc-desktop/                Windows Electron app
+  main.js                  offline window + request blocking
+  src/                     YouTube-PC layout (index.html, styles.css, app.js, db.js)
+  assets/fonts/            Roboto + Poppins TTFs
+.github/workflows/         parallel APK + Windows build
+```
 
 ## License
-[![GNU GPLv3 Image](https://www.gnu.org/graphics/gplv3-127x51.png)](http://www.gnu.org/licenses/gpl-3.0.en.html)
 
-LibreTube is [Free Software](https://en.wikipedia.org/wiki/Free_software): You can use, study, share and modify it at your will. The app can be redistributed and/or modified under the terms of the
-[GNU General Public License version 3 or later](https://www.gnu.org/licenses/gpl.html) published by the
-[Free Software Foundation](https://www.fsf.org/).
-
-<div align="right">
-<table><td>
-<a href="#start-of-content">↥ Scroll to top</a>
-</td></table>
-</div>
+YourTube is based on LibreTube and remains free software under the
+[GNU General Public License v3 or later](LICENSE).

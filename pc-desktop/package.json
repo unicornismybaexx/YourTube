@@ -1,0 +1,18 @@
+{
+  "name": "yourtube-pc",
+  "productName": "YourTube",
+  "version": "1.0.0",
+  "description": "YourTube — 100% offline local video studio for Windows",
+  "main": "main.js",
+  "author": "YourTube",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "package:win": "electron-packager . YourTube --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-packager": "^17.1.2"
+  }
+}

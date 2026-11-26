@@ -1,146 +1,132 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.github.libretube.ui.views.CustomSwipeToRefresh xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/channel_refresh"
+    android:id="@+id/channelScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:colorBackground">
+    android:clipToPadding="false"
+    android:paddingBottom="110dp"
+    android:scrollbars="none">
 
-    <androidx.coordinatorlayout.widget.CoordinatorLayout
-        android:id="@+id/channel_coordinator"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="gone">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <com.google.android.material.appbar.AppBarLayout
-            android:id="@+id/channel_app_bar"
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/channelBanner"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="132dp"
+            android:background="@drawable/bg_banner_placeholder"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.YourTube.Rounded" />
 
-            <com.google.android.material.appbar.CollapsingToolbarLayout
-                android:id="@+id/channel_collapsing_tb"
-                android:layout_width="match_parent"
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="16dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/channelAvatar"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_avatar_placeholder"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShapeAppearance.YourTube.Circle" />
+
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                app:layout_scrollFlags="scroll"
-                app:titleCollapseMode="scale">
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
 
-                <LinearLayout
+                <TextView
+                    android:id="@+id/channelName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    app:layout_collapseMode="pin">
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_bold"
+                    android:letterSpacing="-0.02"
+                    android:maxLines="1"
+                    android:textColor="@color/yt_text"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
 
-                    <ImageView
-                        android:id="@+id/channel_banner"
-                        android:layout_width="match_parent"
-                        android:layout_height="80dp" />
+                <TextView
+                    android:id="@+id/channelMeta"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/roboto_regular"
+                    android:textColor="@color/yt_text_secondary"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_gravity="center"
-                        android:layout_marginHorizontal="1dp"
-                        android:layout_marginTop="10dp"
-                        android:layout_marginBottom="4dp"
-                        android:orientation="horizontal">
-
-                        <com.google.android.material.imageview.ShapeableImageView
-                            android:id="@+id/channel_image"
-                            android:layout_width="45dp"
-                            android:layout_height="45dp"
-                            android:layout_gravity="center"
-                            app:shapeAppearance="@style/CircleImageView" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="10dp"
-                            android:layout_marginEnd="5dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/channel_name"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="start"
-                                android:layout_marginTop="3.5dp"
-                                android:drawablePadding="3dp"
-                                android:ellipsize="end"
-                                android:maxLines="1"
-                                android:textSize="16sp"
-                                android:textStyle="bold"
-                                tools:text="Channel Name" />
-
-                            <TextView
-                                android:id="@+id/channel_subs"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_gravity="start"
-                                android:maxLines="1"
-                                android:text="@string/app_name"
-                                android:textSize="12sp" />
-
-                        </LinearLayout>
-
-                        <com.google.android.material.button.MaterialButtonGroup
-                            style="@style/Widget.Material3.MaterialButtonGroup.Connected"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical">
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/channel_subscribe"
-                                style="?materialButtonStyle"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/subscribe"
-                                android:maxLines="1"/>
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/notification_bell"
-                                style="?materialIconButtonFilledStyle"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:tooltipText="@string/notifications"
-                                app:icon="@drawable/ic_notification" />
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/show_more"
-                                style="?attr/materialIconButtonFilledStyle"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:tooltipText="@string/misc"
-                                app:icon="@drawable/ic_three_dots" />
-
-                        </com.google.android.material.button.MaterialButtonGroup>
-
-                    </LinearLayout>
-
-                    <com.github.libretube.ui.views.ExpandableTextView
-                        android:id="@+id/channel_description"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:padding="10dp" />
-
-                </LinearLayout>
-
-            </com.google.android.material.appbar.CollapsingToolbarLayout>
-
-            <com.google.android.material.tabs.TabLayout
-                android:id="@+id/tab_parent"
-                android:layout_width="match_parent"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditChannel"
+                style="@style/Widget.YourTube.Button.Outlined"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:tabMode="scrollable" />
+                android:text="@string/edit_channel" />
+        </LinearLayout>
 
-        </com.google.android.material.appbar.AppBarLayout>
-
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/pager"
+        <TextView
+            android:id="@+id/channelDescription"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto_regular"
+            android:lineSpacingExtra="3dp"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="16dp"
+            android:textColor="@color/yt_text_secondary"
+            android:textSize="13sp" />
 
-    </androidx.coordinatorlayout.widget.CoordinatorLayout>
-</com.github.libretube.ui.views.CustomSwipeToRefresh>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:background="@color/yt_stroke" />
+
+        <TextView
+            android:id="@+id/channelVideoCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_semibold"
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:text="@string/videos_section"
+            android:textColor="@color/yt_text"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/channelVideos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="8dp" />
+
+        <TextView
+            android:id="@+id/channelEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/roboto_regular"
+            android:gravity="center"
+            android:padding="28dp"
+            android:text="@string/no_channel_videos"
+            android:textColor="@color/yt_text_secondary"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

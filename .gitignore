@@ -5,6 +5,11 @@ build/
 # Local configuration file (sdk path, etc)
 local.properties
 
+# Windows desktop app
+pc-desktop/node_modules/
+pc-desktop/dist/
+npm-debug.log*
+
 # Log/OS Files
 *.log
 

@@ -17,12 +17,9 @@ dependencyResolutionManagement {
             }
         }
         mavenCentral()
-        maven("https://jitpack.io")
-        mavenLocal()
     }
 }
 
-rootProject.name = "LibreTube"
+rootProject.name = "YourTube"
 
 include(":app")
-include(":baselineprofile")

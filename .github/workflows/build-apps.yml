@@ -1,0 +1,64 @@
+name: Build YourTube apps
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+jobs:
+  android-apk:
+    name: Android APK (debug)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  windows-exe:
+    name: Windows desktop (YourTube.exe + assets)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: pc-desktop
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Package Windows application
+        run: npx electron-packager . YourTube --platform=win32 --arch=x64 --out=dist --overwrite
+
+      - name: Upload packaged Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: yourtube-pc-windows-exe
+          path: pc-desktop/dist/YourTube-win32-x64
+          if-no-files-found: error
