@@ -82,6 +82,7 @@ data class WatchHistory(
 data class VideoItem(
     val id: Long,
     val title: String,
+    val description: String,
     val thumbnailPath: String?,
     val filePath: String,
     val viewCount: String,

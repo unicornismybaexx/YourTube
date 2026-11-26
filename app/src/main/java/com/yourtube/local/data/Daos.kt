@@ -39,7 +39,7 @@ interface ChannelDao {
 interface VideoDao {
 
     @Query(
-        "SELECT v.id AS id, v.title AS title, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
+        "SELECT v.id AS id, v.title AS title, v.description AS description, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
             "v.viewCount AS viewCount, v.uploadDate AS uploadDate, v.likeCount AS likeCount, v.liked AS liked, " +
             "v.durationMs AS durationMs, c.id AS channelId, c.name AS channelName, c.handle AS channelHandle, " +
             "c.avatarPath AS channelAvatarPath " +
@@ -48,7 +48,7 @@ interface VideoDao {
     fun observeAll(): Flow<List<VideoItem>>
 
     @Query(
-        "SELECT v.id AS id, v.title AS title, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
+        "SELECT v.id AS id, v.title AS title, v.description AS description, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
             "v.viewCount AS viewCount, v.uploadDate AS uploadDate, v.likeCount AS likeCount, v.liked AS liked, " +
             "v.durationMs AS durationMs, c.id AS channelId, c.name AS channelName, c.handle AS channelHandle, " +
             "c.avatarPath AS channelAvatarPath " +
@@ -58,7 +58,7 @@ interface VideoDao {
     fun observeByChannel(channelId: Long): Flow<List<VideoItem>>
 
     @Query(
-        "SELECT v.id AS id, v.title AS title, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
+        "SELECT v.id AS id, v.title AS title, v.description AS description, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
             "v.viewCount AS viewCount, v.uploadDate AS uploadDate, v.likeCount AS likeCount, v.liked AS liked, " +
             "v.durationMs AS durationMs, c.id AS channelId, c.name AS channelName, c.handle AS channelHandle, " +
             "c.avatarPath AS channelAvatarPath " +
@@ -67,7 +67,7 @@ interface VideoDao {
     fun observeLiked(): Flow<List<VideoItem>>
 
     @Query(
-        "SELECT v.id AS id, v.title AS title, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
+        "SELECT v.id AS id, v.title AS title, v.description AS description, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
             "v.viewCount AS viewCount, v.uploadDate AS uploadDate, v.likeCount AS likeCount, v.liked AS liked, " +
             "v.durationMs AS durationMs, c.id AS channelId, c.name AS channelName, c.handle AS channelHandle, " +
             "c.avatarPath AS channelAvatarPath " +
@@ -77,7 +77,7 @@ interface VideoDao {
     fun observeHistory(): Flow<List<VideoItem>>
 
     @Query(
-        "SELECT v.id AS id, v.title AS title, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
+        "SELECT v.id AS id, v.title AS title, v.description AS description, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
             "v.viewCount AS viewCount, v.uploadDate AS uploadDate, v.likeCount AS likeCount, v.liked AS liked, " +
             "v.durationMs AS durationMs, c.id AS channelId, c.name AS channelName, c.handle AS channelHandle, " +
             "c.avatarPath AS channelAvatarPath " +
@@ -86,7 +86,7 @@ interface VideoDao {
     fun observeItem(id: Long): Flow<VideoItem?>
 
     @Query(
-        "SELECT v.id AS id, v.title AS title, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
+        "SELECT v.id AS id, v.title AS title, v.description AS description, v.thumbnailPath AS thumbnailPath, v.filePath AS filePath, " +
             "v.viewCount AS viewCount, v.uploadDate AS uploadDate, v.likeCount AS likeCount, v.liked AS liked, " +
             "v.durationMs AS durationMs, c.id AS channelId, c.name AS channelName, c.handle AS channelHandle, " +
             "c.avatarPath AS channelAvatarPath " +
